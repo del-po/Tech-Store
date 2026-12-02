@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="View product details, specifications, reviews, and related products at STEP TECH."
+    />
+
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+
+    <title>Product — STEP TECH</title>
+
+    <link rel="stylesheet" href="../products.css" />
+  </head>
+
+  <body>
+    <div data-header></div>
+
+    <main class="individual-product-page">
+      <section
+        class="individual-product"
+        data-individual-product
+        aria-live="polite"
+      >
+        <div class="individual-product__container">
+          <p class="individual-product__loading" role="status">
+            Loading product…
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <!-- წარმატების/ერორის შეტყობინება -->
+    <div
+      class="product-toast"
+      data-product-toast
+      data-type="success"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span class="product-toast__icon" aria-hidden="true">✓</span>
+      <span data-product-toast-message></span>
+    </div>
+
+    <!-- შეფასება -->
+    <dialog class="review-modal" data-review-modal>
+      <div class="review-modal__panel">
+        <header class="review-modal__header">
+          <h2 data-review-modal-title>Write a Review</h2>
+
+          <button
+            class="review-modal__close"
+            type="button"
+            data-review-modal-close
+            aria-label="Close review dialog"
+          >
+            ×
+          </button>
+        </header>
+
+        <form class="review-modal__form" data-review-form>
+          <div class="review-modal__field">
+            <label>
+              <span class="review-modal__required">*</span>
+              Rating
+            </label>
+
+            <div
+              class="review-modal__rating-picker"
+              data-review-picker
+              aria-label="Choose a rating"
+            ></div>
+          </div>
+
+          <p
+            class="review-modal__message"
+            data-review-form-message
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <div class="review-modal__actions">
+            <button
+              class="review-modal__cancel"
+              type="button"
+              data-review-cancel
+            >
+              Cancel
+            </button>
+
+            <button
+              class="review-modal__submit"
+              type="submit"
+              data-review-submit
+            >
+              Submit Review
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="./individual-product.js"></script>
+  </body>
+</html>

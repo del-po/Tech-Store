@@ -1,0 +1,421 @@
+.new-arrivals {
+  width: 100%;
+
+  padding: 80px 0;
+
+  background-color: #ffffff;
+
+  &__container {
+    width: 100%;
+    max-width: 1288px;
+
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  // პროდუქციის სივრცე
+
+  &__products {
+    margin-top: 80px;
+  }
+
+  // ჰედერი
+
+  &__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 42px;
+  }
+
+  &__heading {
+    h2 {
+      margin: 0 0 10px;
+
+      color: #121212;
+
+      font-size: 32px;
+      font-weight: 700;
+
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+
+      color: #535353;
+
+      font-size: 15px;
+      font-weight: 400;
+
+      line-height: 1.5;
+    }
+  }
+
+  // ყველას ნახვა
+
+  &__view-all {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    flex-shrink: 0;
+
+    color: #1db954;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    svg {
+      display: block;
+      transform: translateY(1px);
+    }
+    span {
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      opacity: 0.8;
+
+      span,
+      svg {
+        color: #1ed760;
+      }
+
+      span {
+        transform: translateX(-3px);
+      }
+    }
+  }
+
+  // პროდუქტის გრიდი
+
+  &__grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
+
+    align-items: stretch;
+  }
+}
+
+// პრომო ბანერი
+
+.promo-banner {
+  position: relative;
+
+  width: 100%;
+  min-height: 355.84px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  padding: 64px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+
+  // კონტენტი
+
+  &__content {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  // შეზღუდული შეთავაზება
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 32px;
+
+    padding: 6px 16px;
+
+    border-radius: 9999px;
+
+    background-color: rgba(255, 255, 255, 0.2);
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+  }
+
+  // სათაური
+
+  &__title {
+    margin: 0 0 20px;
+
+    color: #ffffff;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    line-height: 1.2;
+  }
+
+  // აღწერა
+
+  &__description {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin: 0 0 34px;
+
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.5;
+  }
+
+  // პრომო კოდი
+
+  &__code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+    background-color: rgba(255, 255, 255, 0.2);
+
+    color: #ffffff;
+
+    font-weight: 700;
+  }
+
+  // ღილაკი
+
+  &__button {
+    min-width: 206.77px;
+    height: 52px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 40px;
+
+    border-radius: 2px;
+
+    background-color: #ffffff;
+
+    color: #1db954;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: #f6f6f6;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // დეკორაციები
+
+  &__decoration {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+  }
+
+  &__circle {
+    position: absolute;
+
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.1);
+
+    &--large {
+      width: 400px;
+      height: 400px;
+
+      top: -100px;
+      right: -100px;
+    }
+
+    &--small {
+      width: 300px;
+      height: 300px;
+
+      right: 50px;
+      bottom: -150px;
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .new-arrivals {
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .new-arrivals {
+    padding: 60px 0;
+
+    &__container {
+      padding: 0 20px;
+    }
+
+    &__products {
+      margin-top: 60px;
+    }
+
+    &__header {
+      align-items: flex-start;
+      flex-direction: column;
+
+      gap: 18px;
+
+      margin-bottom: 32px;
+    }
+  }
+
+  .promo-banner {
+    min-height: 330px;
+
+    padding: 48px 40px;
+
+    &__title {
+      font-size: 28px;
+    }
+
+    &__circle {
+      &--large {
+        right: -180px;
+      }
+
+      &--small {
+        right: -40px;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .new-arrivals {
+    padding: 48px 0;
+
+    &__container {
+      padding: 0 16px;
+    }
+
+    &__products {
+      margin-top: 48px;
+    }
+
+    &__heading {
+      h2 {
+        font-size: 28px;
+      }
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+
+      gap: 24px;
+    }
+  }
+
+  .promo-banner {
+    min-height: auto;
+
+    padding: 40px 24px;
+
+    border-radius: 16px;
+
+    &__tag {
+      margin-bottom: 24px;
+
+      font-size: 12px;
+    }
+
+    &__title {
+      margin-bottom: 16px;
+
+      font-size: 25px;
+    }
+
+    &__description {
+      margin-bottom: 28px;
+
+      font-size: 14px;
+    }
+
+    &__button {
+      width: 100%;
+      min-width: 0;
+    }
+
+    &__circle {
+      &--large {
+        width: 300px;
+        height: 300px;
+
+        top: -120px;
+        right: -170px;
+      }
+
+      &--small {
+        width: 220px;
+        height: 220px;
+
+        right: -90px;
+        bottom: -120px;
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@use "../header/header";
+@use "../footer/footer";
+
+@use "./all-products/all-products";
+@use "./individual-products/individual-product";
+
+@use "./product-card/product-card";
+@use "./products-gallery/products-gallery";
+
+* {
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+
+  background-color: #ffffff;
+
+  color: #121212;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+}

@@ -1,0 +1,160 @@
+@use "./header/header";
+@use "./home/hero/hero";
+@use "./home/shop-by-category/shop-by-category";
+@use "./footer/footer";
+@use "./products/product-card/product-card";
+@use "./home/featured-products/featured-products";
+@use "./home/new-arrivals/new-arrivals";
+@use "./home/commerce/commerce";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+}
+
+.mobile-menu {
+  min-width: 320px;
+}
+
+// წარმატებული ავტორიზაციის შეტყობინება
+
+.success-notification {
+  position: fixed;
+  top: 32px;
+  left: 50%;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  width: 532px;
+  max-width: calc(100% - 32px);
+  min-height: 58px;
+
+  padding: 14px 22px 14px 28px;
+
+  border: 1px solid #4caf50;
+  border-radius: 5px;
+
+  background-color: #ffffff;
+  color: #4caf50;
+
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.12),
+    inset 0 0 8px rgba(0, 0, 0, 0.04);
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  transform: translateX(-50%);
+
+  animation: successNotificationEnter 0.25s ease-out;
+
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+
+    width: 24px;
+    height: 24px;
+
+    color: #4caf50;
+  }
+
+  &__message {
+    flex: 1;
+    min-width: 0;
+
+    margin: 0;
+
+    color: #4caf50;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      Arial, "Noto Sans", sans-serif;
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 4px;
+
+    background: transparent;
+    color: #606060;
+
+    cursor: pointer;
+
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f1f1f1;
+      color: #121212;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #4caf50;
+      outline-offset: 2px;
+    }
+
+    svg {
+      display: block;
+    }
+  }
+}
+
+@keyframes successNotificationEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 576px) {
+  .success-notification {
+    top: 16px;
+
+    gap: 12px;
+
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-notification {
+    animation: none;
+
+    &__close {
+      transition: none;
+    }
+  }
+}

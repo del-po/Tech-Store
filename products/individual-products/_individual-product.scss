@@ -1,0 +1,1540 @@
+.individual-product-page {
+  min-height: 70vh;
+  background-color: #ffffff;
+}
+
+.individual-product {
+  color: #121212;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  &__container {
+    width: min(1232px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 72px;
+  }
+
+  &__loading,
+  &__error {
+    min-height: 320px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 14px;
+
+    margin: 0;
+
+    color: #535353;
+
+    text-align: center;
+  }
+
+  &__error {
+    h1,
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: #1db954;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// პროდუქტის გვერდის ნავიგაციის გზა
+
+.product-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-bottom: 28px;
+
+  color: #7a7a7a;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  a {
+    color: #535353;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #1db954;
+    }
+  }
+
+  strong {
+    color: #121212;
+    font-weight: 600;
+  }
+}
+
+// ზედა პროდუქტის არე
+
+.product-main {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 64px;
+}
+
+// პროდუქციის გალერეა
+
+.product-gallery {
+  min-width: 0;
+
+  &__main {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+
+    background-color: #ffffff;
+
+    img {
+      width: 100%;
+      height: 100%;
+
+      display: block;
+
+      object-fit: contain;
+    }
+  }
+
+  &__placeholder {
+    color: #8a8a8a;
+    font-size: 14px;
+  }
+
+  &__thumbnails {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__thumbnail {
+    width: 80px;
+    height: 80px;
+
+    flex: 0 0 80px;
+
+    overflow: hidden;
+
+    padding: 0;
+
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+
+      display: block;
+
+      object-fit: cover;
+    }
+
+    &:hover,
+    &.is-active {
+      border-color: #1db954;
+    }
+
+    &.is-active {
+      box-shadow: 0 0 0 1px #1db954;
+    }
+  }
+}
+
+// პროდუქტის დეტალები
+
+.product-details {
+  min-width: 0;
+
+  padding-top: 4px;
+
+  &__meta {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 16px;
+
+    font-size: 13px;
+  }
+
+  &__category {
+    color: #1db954;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.35px;
+  }
+
+  &__dot {
+    width: 3px;
+    height: 3px;
+
+    flex: 0 0 3px;
+
+    border-radius: 50%;
+
+    background-color: #7a7a7a;
+  }
+
+  &__brand {
+    color: #7a7a7a;
+  }
+
+  &__title {
+    margin: 0 0 22px;
+
+    color: #121212;
+
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.18;
+  }
+
+  &__rating-row {
+    min-height: 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    strong {
+      color: #121212;
+
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    button {
+      padding: 0;
+
+      border: 0;
+
+      background: transparent;
+
+      color: #535353;
+
+      font-size: 13px;
+
+      cursor: pointer;
+
+      &:hover {
+        color: #1db954;
+      }
+    }
+  }
+
+  &__stars {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 3px;
+  }
+
+  &__price {
+    margin: 42px 0 24px;
+
+    color: #121212;
+
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__stock {
+    width: fit-content;
+
+    padding: 8px 13px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    &.is-in-stock {
+      background-color: rgba(29, 185, 84, 0.1);
+
+      color: #1db954;
+    }
+
+    &.is-out-of-stock {
+      background-color: #f5f5f5;
+
+      color: #7a7a7a;
+    }
+  }
+
+  &__description {
+    margin: 28px 0 0;
+
+    color: #535353;
+
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  &__divider {
+    height: 1px;
+
+    margin: 30px 0 26px;
+
+    background-color: #ededed;
+  }
+
+  &__quantity-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+  &__quantity-label {
+    color: #121212;
+
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  &__purchase-row {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      52px;
+
+    gap: 12px;
+
+    margin-top: 28px;
+  }
+
+  &__cart-button,
+  &__favorite-button {
+    height: 52px;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+
+    background-color: #f6f6f6;
+
+    color: #121212;
+
+    cursor: pointer;
+
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover:not(:disabled) {
+      border-color: #1db954;
+
+      background-color: #1db954;
+
+      color: #ffffff;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+
+      cursor: not-allowed;
+    }
+  }
+
+  &__cart-button {
+    width: 100%;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 0 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__favorite-button {
+    width: 52px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    &.is-favorite {
+      border-color: #f44336;
+
+      background-color: #ffffff;
+
+      color: #f44336;
+
+      &:hover:not(:disabled) {
+        border-color: #f44336;
+
+        background-color: #f44336;
+
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+// რაოდენობა
+
+.quantity-control {
+  height: 42px;
+
+  display: inline-grid;
+
+  grid-template-columns:
+    42px
+    52px
+    42px;
+
+  overflow: hidden;
+
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+
+  button,
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button {
+    padding: 0;
+
+    border: 0;
+
+    background-color: #f6f6f6;
+
+    color: #535353;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      color: #1db954;
+    }
+
+    &:disabled {
+      color: #bcbcbc;
+
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    border-right: 1px solid #d9d9d9;
+    border-left: 1px solid #d9d9d9;
+
+    background-color: #ffffff;
+
+    color: #121212;
+
+    font-size: 14px;
+  }
+}
+
+// ვარსკვლავები
+
+.rating-star {
+  --star-size: 20px;
+  --star-fill: 100%;
+
+  position: relative;
+
+  width: var(--star-size);
+  height: var(--star-size);
+
+  display: inline-block;
+
+  flex: 0 0 var(--star-size);
+
+  svg {
+    width: var(--star-size);
+    height: var(--star-size);
+
+    display: block;
+
+    fill: currentColor;
+  }
+
+  &__empty,
+  &__filled {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+  }
+
+  &__empty {
+    color: #ededed;
+  }
+
+  &__filled {
+    width: var(--star-fill);
+
+    overflow: hidden;
+
+    color: #ffb300;
+
+    svg {
+      min-width: var(--star-size);
+    }
+  }
+}
+
+// ტაბები
+
+.product-tabs {
+  margin-top: 78px;
+
+  &__nav-wrap {
+    position: relative;
+
+    border-bottom: 1px solid #ededed;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: stretch;
+
+    gap: 24px;
+
+    button {
+      min-width: 142px;
+      height: 58px;
+
+      padding: 0 18px;
+
+      border: 0;
+      border-bottom: 2px solid transparent;
+
+      background: transparent;
+
+      color: #535353;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      white-space: nowrap;
+
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+
+      &:hover,
+      &.is-active {
+        color: #1db954;
+      }
+
+      &.is-active {
+        border-bottom-color: #1db954;
+      }
+    }
+  }
+
+  &__more {
+    display: none;
+  }
+
+  &__content {
+    min-height: 220px;
+
+    padding-top: 44px;
+  }
+}
+
+// აღწერა
+
+.description-panel {
+  h3 {
+    margin: 0 0 24px;
+
+    color: #121212;
+
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+
+    color: #535353;
+
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
+
+// სპეციფიკაციები
+
+.specifications-panel {
+  &__row {
+    min-height: 56px;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(160px, 30%)
+      minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 32px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #dedede;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    strong {
+      color: #121212;
+
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    span {
+      color: #535353;
+
+      font-size: 14px;
+      line-height: 1.5;
+
+      overflow-wrap: anywhere;
+    }
+  }
+
+  > p {
+    margin: 0;
+
+    color: #535353;
+
+    font-size: 14px;
+  }
+}
+
+// შეფასებები
+
+.reviews-panel {
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-bottom: 36px;
+  }
+
+  &__error {
+    margin: 0;
+
+    color: #b42318;
+
+    font-size: 14px;
+  }
+}
+
+.reviews-panel__login-notice {
+  width: 100%;
+  height: 86px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 28px;
+  padding: 0 16px;
+
+  background-color: #f6f6f6;
+  border-radius: 12px;
+
+  p {
+    margin: 0;
+
+    color: #535353;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  a {
+    color: #1db954;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.write-review-button {
+  min-width: 147.77px;
+  height: 32px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0 12px;
+
+  border: 0;
+  border-radius: 2px;
+
+  background-color: #1890ff;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #1677d2;
+  }
+}
+
+// შეფასების აღწერა
+
+.reviews-summary {
+  display: grid;
+
+  grid-template-columns:
+    300px
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 76px;
+
+  padding: 18px 0 46px;
+
+  border-bottom: 1px solid #ededed;
+
+  &__score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    > strong {
+      color: #121212;
+
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    > span {
+      margin-top: 16px;
+
+      color: #535353;
+
+      font-size: 13px;
+    }
+  }
+
+  &__stars {
+    display: inline-flex;
+
+    gap: 5px;
+
+    margin-top: 24px;
+  }
+
+  &__distribution {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+  }
+}
+
+// შეფასებების გადანაწილება
+
+.rating-distribution {
+  display: grid;
+
+  grid-template-columns:
+    42px
+    minmax(0, 1fr)
+    24px;
+
+  align-items: center;
+
+  gap: 14px;
+
+  color: #535353;
+
+  font-size: 13px;
+
+  &__label {
+    white-space: nowrap;
+  }
+
+  &__track {
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background-color: #f6f6f6;
+  }
+
+  &__fill {
+    height: 100%;
+
+    display: block;
+
+    border-radius: inherit;
+
+    background-color: #ffb300;
+  }
+
+  &__count {
+    text-align: right;
+  }
+}
+
+// შეფასებების სია
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+
+  margin-top: 28px;
+
+  &__empty {
+    margin: 0;
+
+    color: #535353;
+
+    font-size: 14px;
+  }
+}
+
+// შეფასებების ქარდი
+
+.review-card {
+  min-height: 130px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding: 26px 32px;
+
+  border: 1px solid #dedede;
+  border-radius: 12px;
+
+  background-color: #f6f6f6;
+
+  &.is-own-review {
+    border-color: #1db954;
+
+    background-color: rgba(29, 185, 84, 0.05);
+  }
+
+  &__person {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    &--initial {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      background-color: #4caf50;
+
+      color: #ffffff;
+
+      font-size: 15px;
+      font-weight: 600;
+    }
+  }
+
+  &__name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    h4 {
+      margin: 0;
+
+      color: #121212;
+
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  &__you {
+    padding: 2px 6px;
+
+    border-radius: 4px;
+
+    background-color: #4caf50;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  time {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #7a7a7a;
+
+    font-size: 13px;
+  }
+
+  &__stars {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 3px;
+
+    flex-shrink: 0;
+  }
+}
+
+// დაკავშირებული პროდუქტები
+
+.related-products {
+  margin-top: 64px;
+
+  h2 {
+    margin: 0 0 28px;
+
+    color: #121212;
+
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  &__grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 24px;
+  }
+
+  &__status {
+    grid-column: 1 / -1;
+
+    margin: 0;
+
+    color: #535353;
+
+    font-size: 14px;
+  }
+}
+
+// წარმატების / ერორის შეტყობინება
+
+.product-toast {
+  position: fixed;
+
+  top: 88px;
+  left: 50%;
+
+  z-index: 5000;
+
+  width: min(400px, calc(100% - 32px));
+
+  min-height: 44px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 18px;
+
+  border: 1px solid #1db954;
+  border-radius: 3px;
+
+  background-color: #ffffff;
+
+  color: #1db954;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  opacity: 0;
+
+  transform: translate(-50%, -8px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-visible {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+  }
+
+  &[data-type="error"] {
+    border-color: #d92d20;
+
+    color: #d92d20;
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+
+    flex: 0 0 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid currentColor;
+    border-radius: 50%;
+
+    font-size: 12px;
+  }
+}
+
+// შეფასების დამატება და რედაქტირება
+
+.review-modal {
+  width: min(600px, calc(100% - 32px));
+
+  max-height: calc(100dvh - 40px);
+
+  margin: auto;
+  padding: 0;
+
+  overflow: auto;
+
+  border: 0;
+  border-radius: 2px;
+
+  background-color: transparent;
+
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+
+  color: #121212;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+  }
+
+  &__panel {
+    background-color: #ffffff;
+  }
+
+  &__header {
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 0 24px;
+
+    border-bottom: 1px solid #ededed;
+
+    h2 {
+      margin: 0;
+
+      color: #121212;
+
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+
+  &__close {
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #535353;
+
+    font-size: 24px;
+
+    cursor: pointer;
+  }
+
+  &__form {
+    padding: 26px 24px 32px;
+  }
+
+  &__field {
+    label {
+      display: block;
+
+      margin-bottom: 12px;
+
+      color: #121212;
+
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+
+  &__required {
+    color: #d92d20;
+  }
+
+  &__rating-picker {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+  }
+
+  &__star {
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #e3e3e3;
+
+    cursor: pointer;
+
+    transition:
+      color 0.15s ease,
+      transform 0.15s ease;
+
+    svg {
+      width: 24px;
+      height: 24px;
+
+      display: block;
+
+      fill: currentColor;
+    }
+
+    &:hover,
+    &.is-selected {
+      color: #ffca28;
+    }
+
+    &:hover {
+      transform: scale(1.08);
+    }
+  }
+
+  &__message {
+    margin: 14px 0 0;
+
+    color: #d92d20;
+
+    font-size: 13px;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 26px;
+  }
+
+  &__cancel,
+  &__submit {
+    min-height: 32px;
+
+    padding: 5px 14px;
+
+    border-radius: 2px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+  }
+
+  &__cancel {
+    border: 1px solid #d9d9d9;
+
+    background-color: #ffffff;
+
+    color: #121212;
+  }
+
+  &__submit {
+    border: 1px solid #1890ff;
+
+    background-color: #1890ff;
+
+    color: #ffffff;
+
+    &:disabled {
+      opacity: 0.6;
+
+      cursor: not-allowed;
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .related-products__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .individual-product {
+    &__container {
+      width: calc(100% - 32px);
+
+      padding-top: 20px;
+    }
+  }
+
+  .product-main {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 36px;
+  }
+
+  .product-gallery__main {
+    width: 100%;
+
+    max-width: none;
+  }
+
+  .product-details {
+    padding-top: 0;
+
+    &__purchase-row {
+      grid-template-columns:
+        minmax(0, 1fr)
+        52px;
+    }
+  }
+
+  .product-tabs {
+    margin-top: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reviews-summary {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 42px;
+
+    &__score {
+      justify-self: center;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .individual-product {
+    &__container {
+      width: calc(100% - 24px);
+
+      padding-bottom: 48px;
+    }
+  }
+
+  .product-breadcrumb {
+    font-size: 12px;
+  }
+
+  .product-details {
+    &__title {
+      font-size: 28px;
+    }
+
+    &__price {
+      margin-top: 34px;
+
+      font-size: 36px;
+    }
+  }
+
+  .product-gallery__thumbnail {
+    width: 72px;
+    height: 72px;
+
+    flex-basis: 72px;
+  }
+
+  .product-tabs {
+    &__nav-wrap {
+      padding-right: 42px;
+    }
+
+    &__nav {
+      gap: 0;
+
+      overflow-x: auto;
+
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      button {
+        min-width: 145px;
+
+        flex: 0 0 145px;
+
+        padding: 0 12px;
+      }
+    }
+
+    &__more {
+      position: absolute;
+
+      top: 0;
+      right: 0;
+
+      width: 42px;
+      height: 58px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.7), #ffffff 45%);
+
+      color: #535353;
+
+      font-size: 18px;
+
+      pointer-events: none;
+    }
+
+    &__content {
+      padding-top: 34px;
+    }
+  }
+
+  .specifications-panel__row {
+    grid-template-columns:
+      minmax(110px, 38%)
+      minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .reviews-panel__actions {
+    margin-bottom: 30px;
+  }
+
+  .reviews-panel__login-notice {
+    margin-top: 38px;
+  }
+
+  .reviews-summary {
+    padding-bottom: 36px;
+  }
+
+  .review-card {
+    padding: 22px 20px;
+  }
+
+  .review-modal {
+    width: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 450px) {
+  .product-details {
+    &__rating-row {
+      flex-wrap: wrap;
+    }
+
+    &__purchase-row {
+      grid-template-columns:
+        minmax(0, 1fr)
+        52px;
+    }
+  }
+
+  .review-card {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    &__stars {
+      padding-left: 64px;
+    }
+  }
+
+  .rating-distribution {
+    grid-template-columns:
+      38px
+      minmax(0, 1fr)
+      20px;
+
+    gap: 10px;
+  }
+}
+
+@media (max-width: 447px) {
+  .related-products__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery__thumbnail,
+  .product-details__cart-button,
+  .product-details__favorite-button,
+  .write-review-button,
+  .product-toast,
+  .review-modal__star {
+    transition: none;
+  }
+}

@@ -1,0 +1,145 @@
+.commerce {
+  width: 100%;
+
+  min-height: 379.56px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 80px 0;
+
+  background-color: #f6f6f6;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  // კონტეინერი
+
+  &__container {
+    width: calc(100% - 48px);
+    max-width: 1224px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
+  }
+}
+
+// ქარდი
+
+.commerce-card {
+  width: 100%;
+  height: 219.56px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+
+  background-color: #ffffff;
+
+  text-align: center;
+
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // ლოგო
+
+  &__icon {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin: 0 auto 24px;
+
+    border-radius: 12px;
+
+    background-color: #f6f6f6;
+
+    color: #1db954;
+
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    svg {
+      width: 28px;
+      height: 28px;
+
+      display: block;
+    }
+  }
+
+  // სათაური
+
+  &__title {
+    margin: 0 0 8px;
+
+    color: #121212;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    line-height: 1.3;
+  }
+
+  // ქვე-სათაური
+
+  &__text {
+    margin: 0;
+
+    color: #7a7a7a;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.5;
+  }
+
+  // ჰოვერის ეფექტი
+
+  &:hover {
+    transform: translateY(-3px);
+
+    border-color: #1db954;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+
+    .commerce-card__icon {
+      background-color: #1db954;
+      color: #ffffff;
+
+      transform: scale(1.05);
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .commerce {
+    &__container {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .commerce {
+    padding: 48px 0;
+
+    &__container {
+      grid-template-columns: 1fr;
+    }
+  }
+}

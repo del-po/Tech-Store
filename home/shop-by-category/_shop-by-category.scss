@@ -1,0 +1,264 @@
+.shop-by-category {
+  width: 100%;
+
+  padding: 72px 0;
+
+  background-color: #ffffff;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  .shop-by-category-container {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  // სექციის ჰედერი
+
+  .shop-by-category-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 42px;
+  }
+
+  .shop-by-category-heading {
+    h2 {
+      margin: 0;
+
+      color: #121212;
+
+      font-size: 32px;
+      font-weight: 700;
+
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    p {
+      margin-top: 12px;
+
+      color: #535353;
+
+      font-size: 15px;
+      font-weight: 400;
+
+      line-height: 1.5;
+    }
+  }
+
+  // ყველას ნახვა
+
+  .view-all {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: #1db954;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition: opacity 0.2s ease;
+
+    svg {
+      display: block;
+      transform: translateY(1px);
+    }
+    span {
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      opacity: 0.8;
+
+      span,
+      svg {
+        color: #1ed760;
+      }
+
+      span {
+        transform: translateX(-3px);
+      }
+    }
+  }
+
+  // გრიდი
+
+  .category-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
+  }
+
+  // ქარდი
+
+  .category-card {
+    width: 100%;
+    height: 142.28px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 24px 28px;
+
+    border: 1px solid #dedede;
+    border-radius: 15px;
+
+    background-color: #ffffff;
+
+    color: inherit;
+
+    text-decoration: none;
+
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      transform: translateY(-4px);
+
+      border-color: #1db954;
+
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+      .category-arrow {
+        color: #1db954;
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  // სურათი
+
+  .category-image {
+    width: 64px;
+    height: 64px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 11px;
+  }
+
+  // ტექსტი
+
+  .category-info {
+    min-width: 0;
+
+    margin-left: 24px;
+
+    h3 {
+      margin: 0;
+
+      color: #121212;
+
+      font-size: 16px;
+      font-weight: 600;
+
+      line-height: 1.35;
+    }
+
+    p {
+      margin-top: 7px;
+
+      color: #7a7a7a;
+
+      font-size: 13px;
+      font-weight: 400;
+
+      line-height: 1.4;
+    }
+  }
+
+  // ისარი
+
+  .category-arrow {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    margin-left: auto;
+
+    color: #858585;
+
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+}
+
+@media (max-width: 1200px) {
+  .shop-by-category {
+    .category-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .shop-by-category {
+    padding: 48px 0;
+
+    .shop-by-category-container {
+      padding: 0 18px;
+    }
+
+    // ჰედერი ხდება ვერტიკალური
+
+    .shop-by-category-header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      gap: 18px;
+
+      margin-bottom: 40px;
+    }
+
+    .shop-by-category-heading {
+      h2 {
+        font-size: 32px;
+      }
+
+      p {
+        margin-top: 10px;
+      }
+    }
+
+    .view-all {
+      align-self: flex-start;
+    }
+
+    // ქარდები ლაგდება ვერტიკალურად
+
+    .category-grid {
+      grid-template-columns: 1fr;
+
+      gap: 24px;
+    }
+
+    .category-card {
+      height: 130px;
+
+      padding: 20px 32px;
+    }
+
+    .category-info {
+      margin-left: 24px;
+    }
+  }
+}

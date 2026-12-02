@@ -1,0 +1,32 @@
+<section class="featured-products">
+  <div class="featured-products-container">
+    <div class="featured-products-header">
+      <div class="featured-products-heading">
+        <h2>Featured Products</h2>
+
+        <p>Handpicked tech essentials just for you</p>
+      </div>
+
+      <a class="featured-products-view-all" href="../products/products.html">
+        <span>View All</span>
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+    </div>
+
+    <div class="featured-products-grid"></div>
+  </div>
+</section>

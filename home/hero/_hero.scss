@@ -1,0 +1,464 @@
+.hero-section {
+  position: relative;
+
+  width: 100%;
+  min-height: 600px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  background-color: #111111;
+  color: #ffffff;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  // ფონი
+
+  .hero-background {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    .hero-grid {
+      position: absolute;
+      inset: -60px;
+
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+
+      background-size: 60px 60px;
+
+      animation: heroGridMove 30s linear infinite;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+
+      background: radial-gradient(
+        circle at 52% 50%,
+        rgba(29, 185, 84, 0.15) 0%,
+        rgba(29, 185, 84, 0.08) 28%,
+        transparent 70%
+      );
+    }
+  }
+
+  // ძირითადი კონტეინერი
+
+  .hero-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto;
+    padding: 70px 32px;
+  }
+
+  .hero-content {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 70px;
+  }
+
+  // მარცხენა მხარე
+
+  .hero-text {
+    max-width: 570px;
+  }
+
+  .hero-badge {
+    width: fit-content;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 38px;
+    padding: 9px 16px;
+
+    border: 1px solid #1db954;
+    border-radius: 999px;
+
+    background-color: #1db95433;
+
+    color: #1db954;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  h1 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: clamp(42px, 4vw, 60px);
+    font-weight: 700;
+
+    line-height: 1.22;
+    letter-spacing: -1.5px;
+
+    .hero-highlight {
+      position: relative;
+      display: inline-block;
+
+      color: #1db954;
+
+      z-index: 1;
+
+      &::after {
+        content: "";
+
+        position: absolute;
+
+        left: 0;
+        right: 0;
+        bottom: 2px;
+
+        height: 10px;
+
+        background-color: #146c35;
+
+        opacity: 0.7;
+
+        border-radius: 999px;
+
+        z-index: -1;
+      }
+    }
+  }
+
+  .hero-description {
+    max-width: 500px;
+
+    margin-top: 24px;
+
+    color: #b3b3b3;
+
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.8;
+  }
+
+  // ღილაკები
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-top: 38px;
+  }
+
+  .hero-button {
+    height: 60px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    padding: 0 40px;
+    white-space: nowrap;
+
+    border-radius: 7px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    svg {
+      transition: transform 0.2s ease;
+    }
+
+    &--primary {
+      border: 1px solid #1db954;
+
+      background-color: #1db954;
+
+      &:hover {
+        background-color: #20c760;
+        border-color: #20c760;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(29, 185, 84, 0.3);
+      }
+    }
+
+    &--secondary {
+      border: 2px solid #626262;
+
+      background-color: rgba(255, 255, 255, 0.015);
+
+      &:hover {
+        border-color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.09);
+      }
+    }
+  }
+
+  // მარჯვენა მხარე
+
+  .hero-visual {
+    position: relative;
+
+    width: 100%;
+    min-height: 470px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+  }
+
+  .hero-device {
+    position: relative;
+    z-index: 2;
+
+    width: 300px;
+    height: auto;
+
+    object-fit: contain;
+
+    user-select: none;
+    pointer-events: none;
+
+    filter: drop-shadow(0 30px 35px rgba(0, 0, 0, 0.35));
+
+    animation: heroFloat 4s ease-in-out infinite;
+  }
+
+  // მოძრავი თეგები
+
+  .floating-card {
+    position: absolute;
+    z-index: 3;
+
+    height: 58px;
+
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: #ffffff;
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.22),
+        0 2px 7px rgba(0, 0, 0, 0.08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1db954;
+      outline-offset: 3px;
+    }
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    padding: 16px 24px;
+
+    border-radius: 12px;
+
+    background-color: rgba(255, 255, 255, 0.95);
+
+    color: #202020;
+
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.15),
+      0 2px 7px rgba(0, 0, 0, 0.08);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    user-select: none;
+    pointer-events: auto;
+    cursor: pointer;
+    text-decoration: none;
+
+    animation: heroFloat 4s ease-in-out infinite;
+
+    svg {
+      flex-shrink: 0;
+
+      color: #1db954;
+    }
+
+    &--smartphones {
+      top: 45px;
+      left: 0;
+
+      animation-delay: -0.6s;
+
+      z-index: 1;
+    }
+
+    &--laptops {
+      top: 220px;
+      right: -10px;
+
+      animation-delay: -1.5s;
+
+      z-index: 1;
+    }
+
+    &--audio {
+      bottom: 35px;
+      left: 55px;
+
+      animation-delay: -2.4s;
+
+      z-index: 1;
+    }
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes heroGridMove {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(60px, 60px);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: auto;
+
+    .hero-container {
+      padding: 44px 28px 48px;
+    }
+
+    .hero-content {
+      display: block;
+    }
+
+    .hero-visual {
+      display: none;
+    }
+
+    .hero-text {
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .hero-badge {
+      margin: 0 auto 34px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 38px);
+      line-height: 1.25;
+      letter-spacing: -1px;
+    }
+
+    .hero-description {
+      max-width: 520px;
+
+      margin: 24px auto 0;
+
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      gap: 16px;
+
+      margin-top: 38px;
+    }
+
+    .hero-button {
+      min-width: 182px;
+      height: 60px;
+
+      padding: 0 28px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    .hero-container {
+      padding: 42px 27px 48px;
+    }
+
+    .hero-badge {
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 7vw, 34px);
+    }
+
+    .hero-description {
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+
+      width: 100%;
+      gap: 16px;
+
+      margin-top: 38px;
+    }
+
+    .hero-button {
+      width: 100%;
+      min-width: 0;
+      height: 61px;
+    }
+  }
+}

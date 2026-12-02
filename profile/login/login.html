@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../../favicon.ico?v=2" />
+
+    <title>STEP TECH</title>
+
+    <link rel="stylesheet" href="./login.css" />
+  </head>
+
+  <body>
+    <div class="auth-error-toast" data-auth-error-toast role="alert" hidden>
+      <svg
+        class="auth-error-toast__icon"
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M15 9 9 15M9 9l6 6"></path>
+      </svg>
+
+      <div class="auth-error-toast__content">
+        <strong>Error</strong>
+        <p data-auth-error-message></p>
+      </div>
+
+      <button
+        class="auth-error-toast__close"
+        type="button"
+        data-auth-error-close
+        aria-label="Close notification"
+      >
+        &times;
+      </button>
+    </div>
+
+    <main class="auth-page">
+      <!-- LEFT BANNER -->
+      <section class="auth-banner">
+        <div class="auth-banner__inner">
+          <!-- LOGIN BANNER -->
+          <div class="auth-banner__view is-active" data-banner-view="login">
+            <div class="auth-banner__logo">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M8 7v13"></path>
+                <path d="M16 7v13"></path>
+              </svg>
+            </div>
+
+            <h1>STEP TECH</h1>
+
+            <p class="auth-banner__lead">
+              Access exclusive deals and manage your orders with your account.
+            </p>
+
+            <div class="auth-banner__stats">
+              <div>
+                <strong>50K+</strong>
+                <span>PRODUCTS</span>
+              </div>
+
+              <div>
+                <strong>200+</strong>
+                <span>BRANDS</span>
+              </div>
+
+              <div>
+                <strong>24/7</strong>
+                <span>SUPPORT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- REGISTER BANNER -->
+          <div class="auth-banner__view" data-banner-view="register">
+            <div class="auth-banner__logo">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M8 7v13"></path>
+                <path d="M16 7v13"></path>
+              </svg>
+            </div>
+
+            <h1>STEP TECH</h1>
+
+            <p class="auth-banner__lead">
+              Your one-stop shop for the latest smartphones, laptops, and
+              cutting-edge electronics.
+            </p>
+
+            <div class="auth-banner__features">
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>Fast & Secure</h3>
+                  <p>Enterprise-grade security to keep your data safe</p>
+                </div>
+              </div>
+
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>Lightning Speed</h3>
+                  <p>Experience blazing fast performance</p>
+                </div>
+              </div>
+
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                    ></path>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>24/7 Support</h3>
+                  <p>Our team is always here to help you succeed</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORGOT PASSWORD BANNER -->
+          <div class="auth-banner__view" data-banner-view="forgot">
+            <div class="auth-banner__logo">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M8 7v13"></path>
+                <path d="M16 7v13"></path>
+              </svg>
+            </div>
+
+            <h1>Reset Your Password</h1>
+
+            <p class="auth-banner__lead">
+              Don't worry! We'll help you get back into your account in no time.
+            </p>
+
+            <div class="auth-banner__features">
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>Email Confirmation</h3>
+                  <p>We'll send a reset link to your email</p>
+                </div>
+              </div>
+
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                    ></path>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>Secure Process</h3>
+                  <p>Your account security is our priority</p>
+                </div>
+              </div>
+
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15 14"></polyline>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>Quick Recovery</h3>
+                  <p>Reset your password in just a few minutes</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VERIFY EMAIL BANNER -->
+          <div class="auth-banner__view" data-banner-view="verify">
+            <div class="auth-banner__logo">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M8 7v13"></path>
+                <path d="M16 7v13"></path>
+              </svg>
+            </div>
+
+            <h1>Almost There!</h1>
+
+            <p class="auth-banner__lead">
+              Just one more step to unlock exclusive tech deals and start
+              shopping.
+            </p>
+
+            <div class="auth-banner__features">
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                    ></path>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>Secure Account</h3>
+                  <p>Your account security is our priority</p>
+                </div>
+              </div>
+
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>Quick Process</h3>
+                  <p>Verification takes less than a minute</p>
+                </div>
+              </div>
+
+              <div class="auth-feature">
+                <div class="auth-feature__icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3>Join the Community</h3>
+                  <p>50,000+ verified tech enthusiasts</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESET PASSWORD BANNER -->
+          <div class="auth-banner__view" data-banner-view="reset">
+            <div class="auth-banner__logo">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M8 7v13"></path>
+                <path d="M16 7v13"></path>
+              </svg>
+            </div>
+
+            <h1>STEP TECH</h1>
+
+            <p class="auth-banner__lead">
+              Create a new password for your account. Make sure it's secure and
+              memorable.
+            </p>
+
+            <div class="reset-requirements">
+              <div class="reset-requirement">
+                <span>✓</span>
+                <p>Use at least 8 characters</p>
+              </div>
+
+              <div class="reset-requirement">
+                <span>✓</span>
+                <p>Include uppercase &amp; lowercase</p>
+              </div>
+
+              <div class="reset-requirement">
+                <span>✓</span>
+                <p>Add numbers &amp; special characters</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE -->
+      <section class="auth-form-section">
+        <!-- LOGIN -->
+        <div class="auth-form-view is-active" data-auth-view="login">
+          <div class="auth-heading">
+            <div class="auth-heading__icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+              </svg>
+            </div>
+
+            <h1>Welcome Back</h1>
+
+            <p>Sign in to continue shopping 🛒</p>
+          </div>
+
+          <form class="auth-form" data-login-form>
+            <label class="auth-input">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+
+              <input
+                type="email"
+                placeholder="Email address"
+                required
+                data-login-email
+              />
+            </label>
+
+            <label class="auth-input">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+
+              <input
+                type="password"
+                placeholder="Password"
+                required
+                data-login-password
+              />
+            </label>
+
+            <div class="auth-form__options">
+              <label class="remember-me">
+                <input type="checkbox" />
+
+                <span></span>
+
+                Remember me
+              </label>
+
+              <button class="auth-link" type="button" data-show-view="forgot">
+                Forgot password?
+              </button>
+            </div>
+
+            <button class="auth-submit" type="submit">Sign In</button>
+          </form>
+
+          <div class="auth-divider">
+            <span></span>
+            <p>or</p>
+            <span></span>
+          </div>
+
+          <p class="auth-switch">
+            Don't have an account?
+
+            <button type="button" data-show-view="register">
+              Create one now
+            </button>
+          </p>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="auth-form-view" data-auth-view="register">
+          <div class="auth-heading">
+            <div class="auth-heading__icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+
+            <h1>Create your account</h1>
+
+            <p>Join thousands of users in less than a minute 🚀</p>
+          </div>
+
+          <form class="auth-form" data-register-form>
+            <div class="auth-name-grid">
+              <label class="auth-input">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+
+                <input
+                  type="text"
+                  placeholder="First name"
+                  required
+                  data-register-first-name
+                />
+              </label>
+
+              <label class="auth-input">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+
+                <input
+                  type="text"
+                  placeholder="Last name"
+                  required
+                  data-register-last-name
+                />
+              </label>
+            </div>
+
+            <label class="auth-input">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+
+              <input
+                type="email"
+                placeholder="Email address"
+                required
+                data-register-email
+              />
+            </label>
+
+            <label class="auth-input">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+
+              <input
+                type="password"
+                minlength="6"
+                placeholder="Password (min. 6 characters)"
+                required
+                data-register-password
+              />
+            </label>
+
+            <button class="auth-submit auth-submit--with-icon" type="submit">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+              </svg>
+
+              <span>Create Account</span>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+
+            <button type="button" data-show-view="login">Sign in</button>
+          </p>
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div class="auth-form-view" data-auth-view="forgot">
+          <div class="auth-heading">
+            <div class="auth-heading__icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+
+            <h1>Forgot Password?</h1>
+
+            <p>Enter your email and we'll send you a reset link</p>
+          </div>
+
+          <form class="auth-form" data-forgot-form>
+            <label class="auth-input">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+
+              <input
+                type="email"
+                placeholder="Email address"
+                required
+                data-forgot-email
+              />
+            </label>
+
+            <button class="auth-submit auth-submit--with-icon" type="submit">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+
+              <span>Send Reset Link</span>
+            </button>
+          </form>
+
+          <button class="auth-back" type="button" data-show-view="login">
+            <span>←</span>
+            Back to Login
+          </button>
+        </div>
+
+        <!-- VERIFY EMAIL -->
+        <div class="auth-form-view" data-auth-view="verify">
+          <div class="auth-heading">
+            <div class="auth-heading__icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+
+            <h1>Verify Your Email</h1>
+
+            <p>We've sent a 6-digit code to your email address</p>
+          </div>
+
+          <form class="auth-form" data-verify-form>
+            <label class="auth-input auth-input--verification">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+
+              <input
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                placeholder="Enter 6-digit code"
+                required
+                data-verification-code
+              />
+            </label>
+
+            <button class="auth-submit auth-submit--with-icon" type="submit">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+
+              <span>Verify Email</span>
+            </button>
+          </form>
+
+          <div class="verification-actions">
+            <p>Didn't receive the code?</p>
+
+            <button type="button" class="verification-resend" data-resend-code>
+              Resend Code
+            </button>
+          </div>
+
+          <button class="auth-back" type="button" data-show-view="login">
+            <span>←</span>
+            Back to Login
+          </button>
+        </div>
+
+        <!-- RESET PASSWORD -->
+        <div class="auth-form-view" data-auth-view="reset">
+          <div class="auth-heading">
+            <div class="auth-heading__icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="8" cy="15" r="5"></circle>
+                <path d="M11.5 11.5 21 2"></path>
+                <path d="m18 5 2 2"></path>
+                <path d="m15 8 2 2"></path>
+              </svg>
+            </div>
+
+            <h1>Reset Password</h1>
+
+            <p>Enter your new password below 🔐</p>
+          </div>
+
+          <form class="auth-form" data-reset-form>
+            <label class="auth-input">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+
+              <input
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="New password"
+                required
+                data-reset-password
+              />
+
+              <button
+                class="password-toggle"
+                type="button"
+                data-password-toggle="reset"
+                aria-label="Show password"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </label>
+
+            <label class="auth-input">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+
+              <input
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Confirm new password"
+                required
+                data-reset-confirm-password
+              />
+
+              <button
+                class="password-toggle"
+                type="button"
+                data-password-toggle="confirm"
+                aria-label="Show password"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </label>
+
+            <div class="password-strength">
+              <div class="password-strength__bar">
+                <span data-password-strength-bar></span>
+              </div>
+
+              <p data-password-strength-text>Weak</p>
+            </div>
+
+            <button class="auth-submit auth-submit--with-icon" type="submit">
+              <span>✓</span>
+              <span>Reset Password</span>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Remember your password?
+
+            <button type="button" data-show-view="login">Sign in</button>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./login.js"></script>
+  </body>
+</html>

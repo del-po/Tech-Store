@@ -1,0 +1,166 @@
+<section class="hero-section">
+  <!-- ფონი -->
+  <div class="hero-background" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+  </div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <!-- მარცხენა მხარე -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+
+          <span>New Arrivals</span>
+        </div>
+
+        <h1>
+          Discover the Future
+          <br />
+          of <span class="hero-highlight">Technology</span>
+        </h1>
+
+        <p class="hero-description">
+          Shop the latest smartphones, laptops, and cutting-edge electronics
+          from top brands. Free shipping on orders over $100.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="hero-button hero-button--primary"
+            href="../products/products.html"
+          >
+            <span>Shop Now</span>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a
+            class="hero-button hero-button--secondary"
+            href="../products/products.html?sort=newest"
+          >
+            View New Arrivals
+          </a>
+        </div>
+      </div>
+
+      <!-- მარჯვენა მხარე -->
+
+      <div class="hero-visual">
+
+        <!-- სმარტფონების ქარდი -->
+        <a
+          class="floating-card floating-card--smartphones"
+          href="/products/products.html?category=Smartphones"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+
+          <span>Smartphones</span>
+        </a>
+
+        <!-- ლეპტოპების ქარდი -->
+        <a
+          class="floating-card floating-card--laptops"
+          href="/products/products.html?category=Laptops"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+
+          <span>Laptops</span>
+        </a>
+
+        <!-- აუდიო ქარდი -->
+        <a
+          class="floating-card floating-card--audio"
+          href="/products/products.html?category=Headphones%20%26%20Audio"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path
+              d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"
+            ></path>
+            <path
+              d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"
+            ></path>
+          </svg>
+
+          <span>Audio</span>
+        </a>
+
+        <!-- ყურსასმენები -->
+        <img
+          class="hero-device"
+          src="./home/hero/headphones.png"
+          alt="Modern headphones"
+        />
+      </div>
+    </div>
+  </div>
+</section>

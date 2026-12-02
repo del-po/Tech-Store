@@ -1,0 +1,82 @@
+<section class="new-arrivals">
+  <div class="new-arrivals__container">
+
+    <!-- პრომო ბანერი -->
+    <div class="promo-banner">
+
+      <!-- დეკორატიული წრეები -->
+      <div class="promo-banner__decoration" aria-hidden="true">
+        <div class="promo-banner__circle promo-banner__circle--large"></div>
+        <div class="promo-banner__circle promo-banner__circle--small"></div>
+      </div>
+
+      <!-- პრომო კონტენტი -->
+      <div class="promo-banner__content">
+
+        <span class="promo-banner__tag">
+          Limited Time Offer
+        </span>
+
+        <h2 class="promo-banner__title">
+          Get 20% Off on All Accessories
+        </h2>
+
+        <p class="promo-banner__description">
+          Use code
+          <span class="promo-banner__code">TECH20</span>
+          at checkout. Valid until end of month.
+        </p>
+
+        <a
+          class="promo-banner__button"
+           href="../products/products.html"
+        >
+          Shop Accessories
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ახალი პროდუქცია -->
+    <div class="new-arrivals__products">
+
+      <div class="new-arrivals__header">
+
+        <div class="new-arrivals__heading">
+          <h2>New Arrivals</h2>
+
+          <p>
+            Check out the latest additions to our store
+          </p>
+        </div>
+
+        <a
+          class="new-arrivals__view-all"
+          href="/products/products.html?sort=newest"
+        >
+          <span>View All</span>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+
+      </div>
+
+      <div class="new-arrivals__grid"></div>
+
+    </div>
+
+  </div>
+</section>

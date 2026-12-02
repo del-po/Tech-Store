@@ -1,0 +1,419 @@
+<header class="site-header">
+  <!-- LOGO -->
+  <a class="logo" href="/index.html">
+    <div class="logo-icon">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+      </svg>
+    </div>
+
+    <p class="logo-text">STEP TECH</p>
+  </a>
+
+  <!-- დესკტოპის ნავიგაცია -->
+  <nav class="nav-links">
+    <a class="nav-link" href="/index.html">Home</a>
+    <a class="nav-link" href="/products/products.html">Shop</a>
+
+    <div class="nav-dropdown">
+      <span class="nav-link dropdown-trigger">
+        Categories
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
+      <!-- აქ js ტვირთავს კატეგორიებს და მათ რაოდენობას -->
+      <div class="categories-links" data-header-categories aria-busy="true">
+        <p role="status">Loading categories...</p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ძიება -->
+  <search class="search">
+    <input
+      class="search-input"
+      type="search"
+      placeholder="Search products..."
+      aria-label="Search products"
+    />
+  </search>
+
+  <!-- სტუმარი -->
+  <a class="sign-in guest-only" href="/profile/login/login.html#login"
+    >Sign In</a
+  >
+
+  <!-- LOGGED-IN ACTIONS -->
+
+  <!--  ეს ბლოკი ჰედერში შესული მომხმარებლის სამ მოქმედებას აერთიანებს:
+- გული (<a>) — გადადის პროფილის ფავორიტების განყოფილებაში (#favorites).
+- კალათა (<button>) — data-open-cart ნიშნით JavaScript მას პოულობს და დაჭერისას კალათის გვერდით პანელს ხსნის; data-cart-badge პროდუქტების რაოდენობას აჩვენებს და თავდაპირველად დამალულია (hidden).
+- პროფილი (<a>) — გადადის პროფილის გვერდზე; data-user-avatar ელემენტში JavaScript მომხმარებლის ინიციალებს წერს, საწყისი U-ს ნაცვლად.
+auth-only კლასით ეს ბლოკი ავტორიზაციამდე დამალულია, ხოლო aria-label ეკრანის წამკითხველისთვის აღწერაა და title — მაუსის მიტანისას გამოსაჩენი მინიშნება.-->
+
+  <div class="auth-actions auth-only">
+    <a
+      class="header-action header-heart"
+      href="/profile/profile.html#favorites"
+      aria-label="Favorites"
+      data-tooltip="Favorites"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+        ></path>
+      </svg>
+      <span class="favorites-badge" data-favorites-badge hidden></span>
+    </a>
+
+    <button
+      class="header-action header-cart"
+      type="button"
+      aria-label="Open shopping cart"
+      data-tooltip="Cart"
+      data-open-cart
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path
+          d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+        ></path>
+      </svg>
+      <span class="cart-badge" data-cart-badge hidden></span>
+    </button>
+
+    <a
+      class="header-action header-profile"
+      href="/profile/profile.html"
+      aria-label="My profile"
+      title="My Profile"
+    >
+      <span class="user-avatar" data-user-avatar>U</span>
+    </a>
+  </div>
+
+  <!-- ბურგერ მენიუს ღილაკი -->
+  <button
+    class="burger-menu"
+    type="button"
+    aria-label="Open menu"
+    aria-controls="mobile-menu"
+    aria-expanded="false"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+
+  <!-- სრული ეკრანის მენიუ -->
+
+  <!--ეს კოდი ქმნის მობილურის სრულეკრანიანი მენიუს სტრუქტურას, რომელიც ბურგერის ღილაკზე დაჭერისას იხსნება:
+- mobile-menu-header — ზედა ნაწილი: ლოგო, ძებნა, ფავორიტები, კალათა, პროფილი და დახურვის X ღილაკი.
+- mobile-nav — ნავიგაცია: Home, Shop და კატეგორიები, რომლებსაც JavaScript API-დან ტვირთავს და „Loading categories...“-ის ნაცვლად აჩვენებს.
+- guest-only — სტუმრისთვის აჩვენებს Sign In / Register ბმულებს.
+- auth-only — შესული მომხმარებლისთვის აჩვენებს ძებნას, ანგარიშის მოქმედებებსა და Logout ღილაკს.
+- data-open-cart / data-logout — ნიშნებია, რომლებითაც JavaScript პოულობს ღილაკებს და მათ შესაბამის მოქმედებებს აკავშირებს.
+- aria-hidden="true" — დახურულ მენიუს ეკრანის წამკითხველისგან მალავს; ვიზუალურ დამალვას SCSS მართავს, ხოლო გახსნა-დახურვას — JavaScript.-->
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-header">
+      <a class="mobile-menu-logo" href="/index.html">
+        <div class="logo-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+
+        <span class="mobile-menu-logo-text">STEP TECH</span>
+      </a>
+
+      <search class="mobile-menu-search auth-only">
+        <input
+          type="search"
+          placeholder="Search products..."
+          aria-label="Search products"
+        />
+      </search>
+
+      <div class="mobile-menu-actions">
+        <a
+          class="header-action mobile-heart auth-only"
+          href="/profile/profile.html#favorites"
+          aria-label="Favorites"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+            ></path>
+          </svg>
+          <span class="favorites-badge" data-favorites-badge hidden></span>
+        </a>
+
+        <button
+          class="header-action mobile-cart auth-only"
+          type="button"
+          aria-label="Open shopping cart"
+          data-open-cart
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path
+              d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+            ></path>
+          </svg>
+          <span class="cart-badge" data-cart-badge hidden></span>
+        </button>
+
+        <a
+          class="header-action mobile-profile auth-only"
+          href="/profile/profile.html"
+          aria-label="My profile"
+        >
+          <span class="user-avatar" data-user-avatar>U</span>
+        </a>
+
+        <button class="mobile-menu-close" type="button" aria-label="Close menu">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav">
+      <a class="mobile-nav-link" href="/index.html">Home</a>
+      <a class="mobile-nav-link" href="/products/products.html">Shop</a>
+
+      <div class="mobile-categories" data-mobile-categories aria-busy="true">
+        <p role="status">Loading categories...</p>
+      </div>
+
+      <!-- სისტემიდან გამოსული მომხმარებელი -->
+      <div class="mobile-auth guest-only">
+        <a href="/profile/login/login.html#login">Sign In</a>
+        <a href="/profile/login/login.html#register">Register</a>
+      </div>
+
+      <!-- სისტემაში მყოფი მომხმარებელი -->
+      <div class="mobile-account auth-only">
+        <a href="/profile/profile.html">My Profile</a>
+        <a href="/profile/profile.html#favorites">Favorites</a>
+        <button type="button" data-open-cart>Cart</button>
+        <button class="mobile-logout" type="button" data-logout>Logout</button>
+      </div>
+    </nav>
+  </div>
+
+  <!--ეს არის კალათის პანელის უკან გამოჩენილი მუქი ფონი, რომელიც გვერდის დანარჩენ ნაწილს ფარავს; data-cart-backdrop ნიშნით JavaScript მას პოულობს და მასზე დაჭერისას კალათას ხურავს.-->
+
+  <div class="cart-backdrop" data-cart-backdrop></div>
+
+  <!-- გვერდითა კალათი -->
+  <aside class="cart-drawer" data-cart-drawer aria-hidden="true">
+    <div class="cart-drawer__header">
+      <div class="cart-drawer__title">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="27"
+          height="27"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path
+            d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+          ></path>
+        </svg>
+
+        <strong>Shopping Cart</strong>
+        <span data-cart-count>(0 items)</span>
+      </div>
+
+      <button
+        class="cart-drawer__close"
+        type="button"
+        aria-label="Close shopping cart"
+        data-close-cart
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <p
+      class="cart-drawer__status"
+      data-cart-status
+      role="status"
+      aria-live="polite"
+    ></p>
+    <div class="cart-drawer__body">
+      <div class="cart-empty" data-cart-empty>
+        <svg
+          class="cart-empty__icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="64"
+          height="64"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path
+            d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+          ></path>
+        </svg>
+
+        <h2>Your cart is empty</h2>
+
+        <p>
+          Looks like you haven't added anything to
+          <br />
+          your cart yet.
+        </p>
+
+        <a class="cart-empty__shop" href="/products/products.html">
+          Start Shopping
+        </a>
+      </div>
+
+      <div class="cart-items" data-cart-items hidden></div>
+    </div>
+    <div class="cart-summary" data-cart-summary hidden>
+      <div class="cart-summary__subtotal">
+        <span>Subtotal</span><span data-cart-subtotal>USD 0</span>
+      </div>
+      <div class="cart-summary__total">
+        <strong>Total</strong><strong data-cart-total>USD 0</strong>
+      </div>
+      <a class="cart-summary__view" href="/profile/profile.html#cart"
+        >View Cart</a
+      >
+      <button
+        class="cart-summary__checkout"
+        type="button"
+        data-cart-checkout
+        disabled
+      >
+        Checkout <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </aside>
+</header>

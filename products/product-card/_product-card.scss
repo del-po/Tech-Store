@@ -1,0 +1,850 @@
+.product-card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  background-color: #ffffff;
+
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+
+  &[data-out-of-stock="true"] {
+    .product-card__image {
+      filter: grayscale(50%);
+      opacity: 0.7;
+    }
+  }
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #1db954;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+
+    .product-card__image {
+      transform: scale(1.015);
+    }
+  }
+
+  &:hover,
+  &:focus-within {
+    .product-card__actions {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+  }
+
+  button:focus-visible {
+    outline: 3px solid #1db954;
+    outline-offset: 3px;
+  }
+
+  // ახალი
+
+  &__new-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+
+    width: 42.45px;
+    height: 25.28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    background-color: #1db954;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &__sold-out-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+
+    height: 25.28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    background-color: #7a7a7a;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  // Just In
+
+  &__arrival-tag {
+    width: 77.83px;
+    height: 25.28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 0 8px;
+    border-radius: 9999px;
+
+    background-color: rgba(29, 185, 84, 0.1);
+    color: #1db954;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  // სურათი
+
+  &__image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+    flex-shrink: 0;
+
+    background-color: #f5f5f5;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // სურათები
+
+  &__actions {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  &__action-button {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+
+    background-color: #ffffff;
+    color: #535353;
+    cursor: pointer;
+
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    svg {
+      display: block;
+    }
+
+    &:hover:not(:disabled) {
+      color: #1db954;
+      border-color: #1db954;
+      transform: scale(1.1);
+    }
+
+    &.is-favorite {
+      color: #1db954;
+      border-color: #1db954;
+      background-color: #f0fbf4;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  // ბოდი
+
+  &__body {
+    min-height: 183.48px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 19px 24px 18px;
+
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  // კატეგორია / ბრენდი
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-width: 0;
+    margin-bottom: 11px;
+  }
+
+  &__category {
+    min-width: 0;
+    overflow: hidden;
+
+    color: #1db954;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__dot {
+    width: 3px;
+    height: 3px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background-color: #7a7a7a;
+  }
+
+  &__brand {
+    min-width: 0;
+    overflow: hidden;
+
+    color: #7a7a7a;
+
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // სათაური
+
+  &__title {
+    min-height: 39px;
+    margin: 0 0 10px;
+
+    color: #121212;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    display: -webkit-box;
+    overflow: hidden;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #1db954;
+    }
+  }
+
+  // რეიტინგი
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  &__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    color: #b5b5b5;
+  }
+
+  &__star {
+    display: block;
+    flex-shrink: 0;
+    color: #b5b5b5;
+
+    &.filled {
+      color: #ffb000;
+    }
+  }
+
+  &__rating-number {
+    color: #535353;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  // შეფასების ღილაკი
+
+  &__reviews-button {
+    align-self: flex-start;
+    margin-top: 9px;
+    padding: 4px 0;
+
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: #168d40;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    cursor: pointer;
+    text-underline-offset: 3px;
+
+    &:hover:not(:disabled) {
+      text-decoration: underline;
+    }
+
+    &:disabled {
+      color: #8a8a8a;
+      cursor: not-allowed;
+    }
+  }
+
+  // ფასი
+
+  &__price {
+    margin: auto 0 0;
+    padding-top: 20px;
+
+    color: #121212;
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  // ფუტერი / სტატუსის შეტყობინება
+
+  &__footer {
+    min-height: 68px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 0 24px 12px;
+
+    [data-cart-message],
+    [data-favorite-message] {
+      margin: 0;
+      color: #535353;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+
+  // კალათში დამატების ღილაკი
+
+  &__cart-button {
+    width: 100%;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 0 16px;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+
+    background-color: #fafafa;
+    color: #121212;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+
+    svg {
+      flex-shrink: 0;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: #1db954;
+      background-color: #1db954;
+      color: #ffffff;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    &:disabled {
+      border-color: #e0e0e0;
+      background-color: #f3f3f3;
+      color: #858585;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.reviews-dialog {
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+
+  margin: auto;
+  padding: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+
+  background-color: #ffffff;
+  color: #121212;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+  }
+
+  button,
+  select {
+    font-family: inherit;
+  }
+
+  button {
+    min-height: 40px;
+    padding: 9px 14px;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+    color: #121212;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover:not(:disabled) {
+      border-color: #1db954;
+      background-color: #f0fbf4;
+      color: #168d40;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #1db954;
+    outline-offset: 3px;
+  }
+
+  // ჰედერი
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px;
+    border-bottom: 1px solid #ededed;
+
+    > div {
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 8px 0 0;
+      color: #737373;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  button.reviews-dialog__close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border-radius: 50%;
+
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  // კონტენტი
+  &__content {
+    padding: 24px;
+
+    > p {
+      margin: 0 0 16px;
+      color: #666666;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    > p[role="status"] {
+      color: #535353;
+    }
+
+    > p[role="status"]:empty {
+      display: none;
+    }
+
+    > p:last-child {
+      margin-bottom: 0;
+    }
+
+    > button[data-reviews-retry] {
+      margin-bottom: 16px;
+    }
+  }
+
+  // შეფასების სია
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__review {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 16px;
+    border: 1px solid #e9e9e9;
+    border-radius: 12px;
+    background-color: #fafafa;
+
+    > span {
+      color: #535353;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+  }
+
+  &__review-header {
+    width: 100%;
+
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+
+    strong {
+      min-width: 0;
+      color: #121212;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    span {
+      color: #858585;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+  }
+
+  &__review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+
+    button[data-review-delete] {
+      color: #b42318;
+
+      &:hover:not(:disabled) {
+        border-color: #f0b5af;
+        background-color: #fff2f0;
+        color: #b42318;
+      }
+    }
+  }
+
+  // რეიტინგის ფორმა
+
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+
+    margin: 20px 0;
+    padding-top: 20px;
+    border-top: 1px solid #ededed;
+
+    label {
+      width: 100%;
+      color: #121212;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    select {
+      min-width: 150px;
+      min-height: 44px;
+      flex: 1;
+
+      padding: 10px 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 8px;
+
+      background-color: #ffffff;
+      color: #121212;
+      font-size: 14px;
+
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+
+    button {
+      min-height: 44px;
+    }
+
+    button[type="submit"] {
+      border-color: #1db954;
+      background-color: #1db954;
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        border-color: #179b46;
+        background-color: #179b46;
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .product-card {
+    &__body {
+      min-height: 164.73px;
+    }
+  }
+}
+
+@media (hover: none) {
+  .product-card {
+    &__actions {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .product-card {
+    &__body {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    &__footer {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+
+  .reviews-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 16px;
+
+    &__header,
+    &__content {
+      padding: 20px;
+    }
+
+    &__header h2 {
+      font-size: 21px;
+    }
+
+    &__review {
+      padding: 14px;
+    }
+
+    &__form {
+      select,
+      button {
+        width: 100%;
+        flex: 0 0 100%;
+      }
+    }
+  }
+}
+
+// --------------------------------
+// REDUCED MOTION
+// --------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-card__image,
+  .product-card__actions,
+  .product-card__action-button,
+  .product-card__cart-button,
+  .reviews-dialog button {
+    transition: none;
+  }
+
+  .product-card:hover {
+    transform: none;
+
+    .product-card__image {
+      transform: none;
+    }
+  }
+}
+
+.product-card .product-card__action-button[data-wishlist].is-favorite {
+  border-color: #f44336;
+  background-color: #fff;
+  color: #f44336;
+
+  svg {
+    fill: currentColor;
+  }
+
+  &:hover {
+    border-color: #f44336;
+    background-color: #f44336;
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline-color: #f44336;
+  }
+}

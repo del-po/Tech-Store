@@ -1,0 +1,59 @@
+.all-products {
+  width: 100%;
+
+  padding: 22px 0 49px;
+
+  background-color: #f6f6f6;
+
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+
+  // კონტეინერი
+
+  &__container {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    padding: 0 32px;
+  }
+
+  // სათაური
+
+  &__title {
+    margin: 0 0 10px;
+
+    color: 121212;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    line-height: 1.2;
+  }
+
+  // აღწერა
+
+  &__description {
+    margin: 0;
+
+    color: #535353;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 576px) {
+  .all-products {
+    &__container {
+      padding: 0 16px;
+    }
+
+    &__title {
+      font-size: 24px;
+    }
+  }
+}
